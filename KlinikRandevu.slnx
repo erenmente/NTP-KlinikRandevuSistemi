@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="KlinikRandevu.WinForms/KlinikRandevu.WinForms.csproj" />
+  <Project Path="KlinikRandevu.Business/KlinikRandevu.Business.csproj" />
+  <Project Path="KlinikRandevu.DataAccess/KlinikRandevu.DataAccess.csproj" />
+  <Project Path="KlinikRandevu.Entities/KlinikRandevu.Entities.csproj" />
+</Solution>
