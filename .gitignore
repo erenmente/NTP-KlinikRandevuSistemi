@@ -424,3 +424,6 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Veritabanı şifresi ve API anahtarı içeren yerel ayarlar
+ayarlar.json
