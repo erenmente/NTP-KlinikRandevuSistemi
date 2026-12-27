@@ -3,7 +3,7 @@
 Yapay zeka destekli klinik randevu ve ön değerlendirme (triyaj) masaüstü uygulaması.
 Nesne Tabanlı Programlama dersi dönem projesidir.
 
-> **Durum:** Geliştirme aşamasında. Şu an yalnızca katmanlı proje iskeleti hazır.
+> **Durum:** Geliştirme aşamasında. Katmanlı iskelet ve temel sınıflar (Kisi, Hasta, Doktor) hazır.
 
 ## Mimari
 
