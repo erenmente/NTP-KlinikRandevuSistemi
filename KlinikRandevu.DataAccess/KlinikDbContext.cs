@@ -1,0 +1,59 @@
+using KlinikRandevu.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace KlinikRandevu.DataAccess;
+
+/// <summary>Programın veritabanıyla konuşan sınıfı. Her DbSet bir tabloya karşılık gelir.</summary>
+public class KlinikDbContext : DbContext
+{
+    private readonly string _baglantiCumlesi;
+
+    public KlinikDbContext(string baglantiCumlesi)
+    {
+        _baglantiCumlesi = baglantiCumlesi;
+    }
+
+    public DbSet<Kisi> Kisiler { get; set; }
+    public DbSet<Hasta> Hastalar { get; set; }
+    public DbSet<Doktor> Doktorlar { get; set; }
+    public DbSet<Bolum> Bolumler { get; set; }
+
+    /// <summary>Veritabanı veya eksik tablolar varsa oluşturur, varsa dokunmaz.</summary>
+    public void TablolariHazirla()
+    {
+        Database.Migrate();
+    }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder ayarlar)
+    {
+        ayarlar.UseNpgsql(_baglantiCumlesi);
+    }
+
+    protected override void OnModelCreating(ModelBuilder model)
+    {
+        // Ortak bilgiler Kullanicilar tablosunda, hastaya ve doktora özel olanlar kendi tablolarında durur.
+        model.Entity<Kisi>().ToTable("Kullanicilar");
+        model.Entity<Hasta>().ToTable("Hastalar", tablo => tablo.Property(h => h.Id).HasColumnName("KullaniciId"));
+        model.Entity<Doktor>().ToTable("Doktorlar", tablo => tablo.Property(d => d.Id).HasColumnName("KullaniciId"));
+
+        model.Entity<Kisi>().Property(k => k.Ad).HasMaxLength(50);
+        model.Entity<Kisi>().Property(k => k.Soyad).HasMaxLength(50);
+
+        model.Entity<Hasta>().Property(h => h.TcKimlikNo).HasMaxLength(11);
+        model.Entity<Hasta>().HasIndex(h => h.TcKimlikNo).IsUnique();
+        model.Entity<Hasta>().Property(h => h.Telefon).HasMaxLength(20);
+
+        // İçinde doktor olan bölüm silinemez.
+        model.Entity<Doktor>().HasOne(d => d.Bolum).WithMany().HasForeignKey(d => d.BolumId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        model.Entity<Bolum>().Property(b => b.Ad).HasMaxLength(50);
+        model.Entity<Bolum>().HasIndex(b => b.Ad).IsUnique();
+        model.Entity<Bolum>().HasData(
+            new Bolum { Id = 1, Ad = "Dahiliye" },
+            new Bolum { Id = 2, Ad = "Kardiyoloji" },
+            new Bolum { Id = 3, Ad = "Göz Hastalıkları" },
+            new Bolum { Id = 4, Ad = "Kulak Burun Boğaz" },
+            new Bolum { Id = 5, Ad = "Ortopedi" });
+    }
+}

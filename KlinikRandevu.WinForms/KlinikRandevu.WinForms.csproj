@@ -13,4 +13,9 @@
     <ProjectReference Include="..\KlinikRandevu.Business\KlinikRandevu.Business.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Şifreyi içeren ayar dosyası programın yanına kopyalanır, GitHub'a gönderilmez. -->
+    <None Update="ayarlar.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

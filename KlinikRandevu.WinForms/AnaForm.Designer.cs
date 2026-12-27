@@ -29,11 +29,29 @@ partial class AnaForm
     private void InitializeComponent()
     {
         components = new System.ComponentModel.Container();
+        lblDurum = new Label();
+        SuspendLayout();
+        // 
+        // lblDurum
+        // 
+        lblDurum.Dock = DockStyle.Fill;
+        lblDurum.Name = "lblDurum";
+        lblDurum.Text = "Veritabanına bağlanılıyor...";
+        lblDurum.TextAlign = ContentAlignment.MiddleCenter;
+        // 
+        // AnaForm
+        // 
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(800, 450);
+        Controls.Add(lblDurum);
+        Name = "AnaForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Klinik Randevu Sistemi";
+        Shown += AnaForm_Shown;
+        ResumeLayout(false);
     }
 
     #endregion
+
+    private Label lblDurum;
 }
