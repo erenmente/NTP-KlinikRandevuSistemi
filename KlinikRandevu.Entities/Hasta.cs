@@ -38,12 +38,13 @@ public class Hasta : Kisi
     {
         get
         {
-            var bugun = DateOnly.FromDateTime(DateTime.Today);
-            var yas = bugun.Year - DogumTarihi.Year;
+            DateOnly bugun = DateOnly.FromDateTime(DateTime.Today);
+            int yas = bugun.Year - DogumTarihi.Year;
+            DateOnly buYilkiDogumGunu = DogumTarihi.AddYears(yas);
 
             // Bu yılki doğum günü henüz gelmediyse bir yaş küçüktür.
-            if (DogumTarihi > bugun.AddYears(-yas))
-                yas--;
+            if (buYilkiDogumGunu > bugun)
+                yas = yas - 1;
 
             return yas;
         }
