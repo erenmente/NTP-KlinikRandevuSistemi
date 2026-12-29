@@ -16,6 +16,8 @@ public class KlinikDbContext : DbContext
     public DbSet<Kisi> Kisiler { get; set; }
     public DbSet<Hasta> Hastalar { get; set; }
     public DbSet<Doktor> Doktorlar { get; set; }
+    public DbSet<Sekreter> Sekreterler { get; set; }
+    public DbSet<Yonetici> Yoneticiler { get; set; }
     public DbSet<Bolum> Bolumler { get; set; }
 
     /// <summary>Veritabanı veya eksik tablolar varsa oluşturur, varsa dokunmaz.</summary>
@@ -36,8 +38,15 @@ public class KlinikDbContext : DbContext
         model.Entity<Hasta>().ToTable("Hastalar", tablo => tablo.Property(h => h.Id).HasColumnName("KullaniciId"));
         model.Entity<Doktor>().ToTable("Doktorlar", tablo => tablo.Property(d => d.Id).HasColumnName("KullaniciId"));
 
+        model.Entity<Sekreter>().ToTable("Sekreterler", tablo => tablo.Property(s => s.Id).HasColumnName("KullaniciId"));
+        model.Entity<Yonetici>().ToTable("Yoneticiler", tablo => tablo.Property(y => y.Id).HasColumnName("KullaniciId"));
+
         model.Entity<Kisi>().Property(k => k.Ad).HasMaxLength(50);
         model.Entity<Kisi>().Property(k => k.Soyad).HasMaxLength(50);
+
+        model.Entity<Kisi>().Property(k => k.KullaniciAdi).HasMaxLength(50);
+        model.Entity<Kisi>().HasIndex(k => k.KullaniciAdi).IsUnique();
+        model.Entity<Kisi>().Property(k => k.SifreHash).HasMaxLength(200);
 
         model.Entity<Hasta>().Property(h => h.TcKimlikNo).HasMaxLength(11);
         model.Entity<Hasta>().HasIndex(h => h.TcKimlikNo).IsUnique();

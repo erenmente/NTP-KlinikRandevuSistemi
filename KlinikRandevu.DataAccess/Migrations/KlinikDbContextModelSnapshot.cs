@@ -83,12 +83,23 @@ namespace KlinikRandevu.DataAccess.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<string>("KullaniciAdi")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("SifreHash")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
                     b.Property<string>("Soyad")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("KullaniciAdi")
+                        .IsUnique();
 
                     b.ToTable("Kullanicilar", (string)null);
 
@@ -141,6 +152,28 @@ namespace KlinikRandevu.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("KlinikRandevu.Entities.Sekreter", b =>
+                {
+                    b.HasBaseType("KlinikRandevu.Entities.Kisi");
+
+                    b.ToTable("Sekreterler", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("KullaniciId");
+                        });
+                });
+
+            modelBuilder.Entity("KlinikRandevu.Entities.Yonetici", b =>
+                {
+                    b.HasBaseType("KlinikRandevu.Entities.Kisi");
+
+                    b.ToTable("Yoneticiler", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("KullaniciId");
+                        });
+                });
+
             modelBuilder.Entity("KlinikRandevu.Entities.Doktor", b =>
                 {
                     b.HasOne("KlinikRandevu.Entities.Bolum", "Bolum")
@@ -163,6 +196,24 @@ namespace KlinikRandevu.DataAccess.Migrations
                     b.HasOne("KlinikRandevu.Entities.Kisi", null)
                         .WithOne()
                         .HasForeignKey("KlinikRandevu.Entities.Hasta", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("KlinikRandevu.Entities.Sekreter", b =>
+                {
+                    b.HasOne("KlinikRandevu.Entities.Kisi", null)
+                        .WithOne()
+                        .HasForeignKey("KlinikRandevu.Entities.Sekreter", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("KlinikRandevu.Entities.Yonetici", b =>
+                {
+                    b.HasOne("KlinikRandevu.Entities.Kisi", null)
+                        .WithOne()
+                        .HasForeignKey("KlinikRandevu.Entities.Yonetici", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

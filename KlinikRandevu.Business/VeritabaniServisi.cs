@@ -1,22 +1,28 @@
-using KlinikRandevu.DataAccess;
+using Npgsql;
 
 namespace KlinikRandevu.Business;
 
 /// <summary>Program açılırken veritabanını hazırlar.</summary>
-public class VeritabaniServisi
+public class VeritabaniServisi : TemelServis
 {
-    private readonly string _baglantiCumlesi;
-
-    public VeritabaniServisi(string baglantiCumlesi)
+    public VeritabaniServisi(string baglantiCumlesi) : base(baglantiCumlesi)
     {
-        _baglantiCumlesi = baglantiCumlesi;
     }
 
-    /// <summary>Tabloları hazırlar ve kayıtlı bölüm sayısını döndürür.</summary>
-    public int Hazirla()
+    /// <summary>Eksik tabloları oluşturur. Bağlantı kurulamazsa hata verir.</summary>
+    public void Hazirla()
     {
-        using var db = new KlinikDbContext(_baglantiCumlesi);
-        db.TablolariHazirla();
-        return db.Bolumler.Count();
+        try
+        {
+            using var db = Baglan();
+            db.TablolariHazirla();
+        }
+        catch (Exception hata) when ((hata as NpgsqlException ?? hata.InnerException as NpgsqlException) is { } dbHatasi)
+        {
+            if (dbHatasi.SqlState == PostgresErrorCodes.InvalidPassword)
+                throw new IsKuraliHatasi("PostgreSQL kullanıcı adı veya şifresi hatalı.");
+
+            throw new IsKuraliHatasi("PostgreSQL'e bağlanılamadı. Sunucu ve port bilgisini, PostgreSQL'in çalıştığını kontrol edin.\n\n" + dbHatasi.Message);
+        }
     }
 }

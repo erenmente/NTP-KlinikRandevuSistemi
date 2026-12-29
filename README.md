@@ -3,7 +3,7 @@
 Yapay zeka destekli klinik randevu ve ön değerlendirme (triyaj) masaüstü uygulaması.
 Nesne Tabanlı Programlama dersi dönem projesidir.
 
-> **Durum:** Geliştirme aşamasında. Katmanlı iskelet, temel sınıflar ve veritabanı bağlantısı hazır.
+> **Durum:** Geliştirme aşamasında. Katmanlı iskelet, veritabanı ve giriş ekranı hazır.
 
 ## Mimari
 
@@ -19,12 +19,15 @@ Ekranlar veritabanına doğrudan erişmez, her istek Business katmanından geçe
 ## Teknolojiler
 
 - C# / .NET 10, Windows Forms
+- DevExpress WinForms 26.2 (NuGet)
 - PostgreSQL 18, Entity Framework Core 10
-- Planlanan: DevExpress 26.2, Groq API
+- Planlanan: Groq API
 
 ## Çalıştırma
 
-1. Windows'ta Visual Studio 2026'yı **.NET masaüstü geliştirme** iş yüküyle kurun.
+1. Windows'ta Visual Studio 2026'yı **.NET masaüstü geliştirme** iş yüküyle ve PostgreSQL 18'i kurun.
 2. Repoyu klonlayıp `KlinikRandevu.slnx` dosyasını açın.
-3. PostgreSQL 18'i kurun. `KlinikRandevu.WinForms` içindeki `ayarlar.ornek.json` dosyasını kopyalayıp adını `ayarlar.json` yapın ve kendi şifrenizi yazın. Bu dosya `.gitignore` ile repo dışında tutulur.
-4. `KlinikRandevu.WinForms` projesini başlangıç projesi yapın ve **F5**'e basın. Veritabanı ve tablolar ilk açılışta kendiliğinden oluşur.
+3. `KlinikRandevu.WinForms` projesini başlangıç projesi yapın ve **F5**'e basın.
+4. İlk açılışta program PostgreSQL bağlantı bilgilerini sorar, tabloları kendisi oluşturur ve ilk yönetici hesabını açtırır.
+
+Bağlantı bilgileri repoda değil, bilgisayarınızdaki `%AppData%\KlinikRandevu\ayarlar.json` dosyasında saklanır.
