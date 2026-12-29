@@ -127,6 +127,7 @@ public class RandevularSayfasi : ListeSayfasi
         Calistir(() =>
         {
             using MuayeneRaporu rapor = new MuayeneRaporu(randevu);
+            rapor.ExportOptions.PrintPreview.ShowOptionsBeforeExport = false;
             using ReportPrintTool onizleme = new ReportPrintTool(rapor);
             onizleme.PreviewRibbonForm.SaveState = false;
             onizleme.PreviewRibbonForm.WindowState = FormWindowState.Maximized;
