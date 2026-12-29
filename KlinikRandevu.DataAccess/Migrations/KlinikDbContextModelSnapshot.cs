@@ -170,6 +170,50 @@ namespace KlinikRandevu.DataAccess.Migrations
                     b.ToTable("Muayeneler");
                 });
 
+            modelBuilder.Entity("KlinikRandevu.Entities.OnDegerlendirme", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<int>("Aciliyet")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("HastaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Kaynak")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int?>("OnerilenBolumId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Sikayet")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTime>("Tarih")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HastaId");
+
+                    b.HasIndex("OnerilenBolumId");
+
+                    b.ToTable("OnDegerlendirmeler");
+                });
+
             modelBuilder.Entity("KlinikRandevu.Entities.Randevu", b =>
                 {
                     b.Property<int>("Id")
@@ -187,12 +231,17 @@ namespace KlinikRandevu.DataAccess.Migrations
                     b.Property<int>("HastaId")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("OnDegerlendirmeId")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("TarihSaat")
                         .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
                     b.HasIndex("HastaId");
+
+                    b.HasIndex("OnDegerlendirmeId");
 
                     b.HasIndex("DoktorId", "TarihSaat")
                         .IsUnique()
@@ -287,6 +336,24 @@ namespace KlinikRandevu.DataAccess.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("KlinikRandevu.Entities.OnDegerlendirme", b =>
+                {
+                    b.HasOne("KlinikRandevu.Entities.Hasta", "Hasta")
+                        .WithMany()
+                        .HasForeignKey("HastaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("KlinikRandevu.Entities.Bolum", "OnerilenBolum")
+                        .WithMany()
+                        .HasForeignKey("OnerilenBolumId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Hasta");
+
+                    b.Navigation("OnerilenBolum");
+                });
+
             modelBuilder.Entity("KlinikRandevu.Entities.Randevu", b =>
                 {
                     b.HasOne("KlinikRandevu.Entities.Doktor", "Doktor")
@@ -301,9 +368,16 @@ namespace KlinikRandevu.DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("KlinikRandevu.Entities.OnDegerlendirme", "OnDegerlendirme")
+                        .WithMany()
+                        .HasForeignKey("OnDegerlendirmeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Doktor");
 
                     b.Navigation("Hasta");
+
+                    b.Navigation("OnDegerlendirme");
                 });
 
             modelBuilder.Entity("KlinikRandevu.Entities.Doktor", b =>

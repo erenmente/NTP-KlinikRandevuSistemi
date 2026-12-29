@@ -81,7 +81,7 @@ partial class GirisForm
         lblBaslik.Appearance.Options.UseTextOptions = true;
         lblBaslik.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
         lblBaslik.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
-        lblBaslik.Dock = DockStyle.Fill;
+        lblBaslik.Anchor = AnchorStyles.Left | AnchorStyles.Right;
         lblBaslik.Margin = new Padding(3, 4, 3, 4);
         lblBaslik.Name = "lblBaslik";
         lblBaslik.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
@@ -93,7 +93,7 @@ partial class GirisForm
         lblAciklama.Appearance.Options.UseTextOptions = true;
         lblAciklama.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
         lblAciklama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
-        lblAciklama.Dock = DockStyle.Fill;
+        lblAciklama.Anchor = AnchorStyles.Left | AnchorStyles.Right;
         lblAciklama.Margin = new Padding(3, 4, 3, 4);
         lblAciklama.Name = "lblAciklama";
         lblAciklama.Text = "Hastalar kullanıcı adı yerine TC kimlik numarasını yazar.";

@@ -1,6 +1,6 @@
 namespace KlinikRandevu.WinForms.Formlar;
 
-partial class BaglantiAyarForm
+partial class AyarlarForm
 {
     /// <summary>
     /// Required designer variable.
@@ -39,6 +39,11 @@ partial class BaglantiAyarForm
         txtKullanici = new DevExpress.XtraEditors.TextEdit();
         lblSifre = new DevExpress.XtraEditors.LabelControl();
         txtSifre = new DevExpress.XtraEditors.TextEdit();
+        lblYapayZeka = new DevExpress.XtraEditors.LabelControl();
+        lblGroqAnahtari = new DevExpress.XtraEditors.LabelControl();
+        txtGroqAnahtari = new DevExpress.XtraEditors.TextEdit();
+        lblGroqModeli = new DevExpress.XtraEditors.LabelControl();
+        txtGroqModeli = new DevExpress.XtraEditors.TextEdit();
         pnlButonlar = new FlowLayoutPanel();
         btnVazgec = new DevExpress.XtraEditors.SimpleButton();
         btnKaydet = new DevExpress.XtraEditors.SimpleButton();
@@ -48,6 +53,8 @@ partial class BaglantiAyarForm
         ((System.ComponentModel.ISupportInitialize)txtVeritabani.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtKullanici.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtSifre.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)txtGroqAnahtari.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)txtGroqModeli.Properties).BeginInit();
         pnlButonlar.SuspendLayout();
         SuspendLayout();
         // 
@@ -68,14 +75,23 @@ partial class BaglantiAyarForm
         tablo.Controls.Add(txtKullanici, 1, 4);
         tablo.Controls.Add(lblSifre, 0, 5);
         tablo.Controls.Add(txtSifre, 1, 5);
+        tablo.Controls.Add(lblYapayZeka, 0, 6);
+        tablo.SetColumnSpan(lblYapayZeka, 2);
+        tablo.Controls.Add(lblGroqAnahtari, 0, 7);
+        tablo.Controls.Add(txtGroqAnahtari, 1, 7);
+        tablo.Controls.Add(lblGroqModeli, 0, 8);
+        tablo.Controls.Add(txtGroqModeli, 1, 8);
         tablo.Dock = DockStyle.Fill;
         tablo.Name = "tablo";
         tablo.Padding = new Padding(16, 14, 16, 4);
-        tablo.RowCount = 7;
+        tablo.RowCount = 10;
         tablo.RowStyles.Add(new RowStyle());
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+        tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+        tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+        tablo.RowStyles.Add(new RowStyle());
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         tablo.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
@@ -95,7 +111,7 @@ partial class BaglantiAyarForm
         lblAciklama.Appearance.Options.UseTextOptions = true;
         lblAciklama.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
         lblAciklama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
-        lblAciklama.Dock = DockStyle.Fill;
+        lblAciklama.Anchor = AnchorStyles.Left | AnchorStyles.Right;
         lblAciklama.Margin = new Padding(3, 4, 3, 4);
         lblAciklama.Name = "lblAciklama";
         lblAciklama.Text = "PostgreSQL bağlantı bilgilerini girin. Bilgiler yalnızca bu bilgisayarda saklanır.";
@@ -170,6 +186,43 @@ partial class BaglantiAyarForm
         txtSifre.Name = "txtSifre";
         txtSifre.Properties.UseSystemPasswordChar = true;
         // 
+        // lblYapayZeka
+        // 
+        lblYapayZeka.Appearance.Options.UseTextOptions = true;
+        lblYapayZeka.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+        lblYapayZeka.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
+        lblYapayZeka.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+        lblYapayZeka.Margin = new Padding(3, 4, 3, 4);
+        lblYapayZeka.Name = "lblYapayZeka";
+        lblYapayZeka.Text = "Yapay zeka (isteğe bağlı): Groq anahtarı boş bırakılırsa ön değerlendirme kurallarla yapılır.";
+        // 
+        // lblGroqAnahtari
+        // 
+        lblGroqAnahtari.Anchor = AnchorStyles.Left;
+        lblGroqAnahtari.Margin = new Padding(3, 3, 12, 3);
+        lblGroqAnahtari.Name = "lblGroqAnahtari";
+        lblGroqAnahtari.Text = "Groq API anahtarı";
+        // 
+        // txtGroqAnahtari
+        // 
+        txtGroqAnahtari.Dock = DockStyle.Fill;
+        txtGroqAnahtari.Margin = new Padding(3, 4, 3, 4);
+        txtGroqAnahtari.Name = "txtGroqAnahtari";
+        txtGroqAnahtari.Properties.UseSystemPasswordChar = true;
+        // 
+        // lblGroqModeli
+        // 
+        lblGroqModeli.Anchor = AnchorStyles.Left;
+        lblGroqModeli.Margin = new Padding(3, 3, 12, 3);
+        lblGroqModeli.Name = "lblGroqModeli";
+        lblGroqModeli.Text = "Groq modeli";
+        // 
+        // txtGroqModeli
+        // 
+        txtGroqModeli.Dock = DockStyle.Fill;
+        txtGroqModeli.Margin = new Padding(3, 4, 3, 4);
+        txtGroqModeli.Name = "txtGroqModeli";
+        // 
         // btnVazgec
         // 
         btnVazgec.Margin = new Padding(3);
@@ -186,27 +239,29 @@ partial class BaglantiAyarForm
         btnKaydet.Text = "Kaydet";
         btnKaydet.Click += btnKaydet_Click;
         // 
-        // BaglantiAyarForm
+        // AyarlarForm
         // 
         AcceptButton = btnKaydet;
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         CancelButton = btnVazgec;
-        ClientSize = new Size(480, 296);
+        ClientSize = new Size(520, 408);
         Controls.Add(tablo);
         Controls.Add(pnlButonlar);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
-        Name = "BaglantiAyarForm";
+        Name = "AyarlarForm";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "Bağlantı ayarları";
+        Text = "Ayarlar";
         tablo.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)txtSunucu.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)spnPort.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtVeritabani.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtKullanici.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtSifre.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)txtGroqAnahtari.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)txtGroqModeli.Properties).EndInit();
         pnlButonlar.ResumeLayout(false);
         ResumeLayout(false);
         PerformLayout();
@@ -226,6 +281,11 @@ partial class BaglantiAyarForm
     private DevExpress.XtraEditors.TextEdit txtKullanici;
     private DevExpress.XtraEditors.LabelControl lblSifre;
     private DevExpress.XtraEditors.TextEdit txtSifre;
+    private DevExpress.XtraEditors.LabelControl lblYapayZeka;
+    private DevExpress.XtraEditors.LabelControl lblGroqAnahtari;
+    private DevExpress.XtraEditors.TextEdit txtGroqAnahtari;
+    private DevExpress.XtraEditors.LabelControl lblGroqModeli;
+    private DevExpress.XtraEditors.TextEdit txtGroqModeli;
     private FlowLayoutPanel pnlButonlar;
     private DevExpress.XtraEditors.SimpleButton btnVazgec;
     private DevExpress.XtraEditors.SimpleButton btnKaydet;

@@ -29,6 +29,7 @@ partial class MuayeneForm
     {
         tablo = new TableLayoutPanel();
         lblHastaBilgisi = new DevExpress.XtraEditors.LabelControl();
+        lblSikayet = new DevExpress.XtraEditors.LabelControl();
         lblTani = new DevExpress.XtraEditors.LabelControl();
         txtTani = new DevExpress.XtraEditors.TextEdit();
         lblRecete = new DevExpress.XtraEditors.LabelControl();
@@ -57,18 +58,21 @@ partial class MuayeneForm
         tablo.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         tablo.Controls.Add(lblHastaBilgisi, 0, 0);
         tablo.SetColumnSpan(lblHastaBilgisi, 2);
-        tablo.Controls.Add(lblTani, 0, 1);
-        tablo.Controls.Add(txtTani, 1, 1);
-        tablo.Controls.Add(lblRecete, 0, 2);
-        tablo.Controls.Add(memRecete, 1, 2);
-        tablo.Controls.Add(lblNotlar, 0, 3);
-        tablo.Controls.Add(memNotlar, 1, 3);
-        tablo.Controls.Add(lblGecmis, 0, 4);
-        tablo.Controls.Add(grdGecmis, 1, 4);
+        tablo.Controls.Add(lblSikayet, 0, 1);
+        tablo.SetColumnSpan(lblSikayet, 2);
+        tablo.Controls.Add(lblTani, 0, 2);
+        tablo.Controls.Add(txtTani, 1, 2);
+        tablo.Controls.Add(lblRecete, 0, 3);
+        tablo.Controls.Add(memRecete, 1, 3);
+        tablo.Controls.Add(lblNotlar, 0, 4);
+        tablo.Controls.Add(memNotlar, 1, 4);
+        tablo.Controls.Add(lblGecmis, 0, 5);
+        tablo.Controls.Add(grdGecmis, 1, 5);
         tablo.Dock = DockStyle.Fill;
         tablo.Name = "tablo";
         tablo.Padding = new Padding(16, 14, 16, 4);
-        tablo.RowCount = 5;
+        tablo.RowCount = 6;
+        tablo.RowStyles.Add(new RowStyle());
         tablo.RowStyles.Add(new RowStyle());
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 110F));
@@ -90,11 +94,20 @@ partial class MuayeneForm
         lblHastaBilgisi.Appearance.Options.UseTextOptions = true;
         lblHastaBilgisi.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
         lblHastaBilgisi.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
-        lblHastaBilgisi.Dock = DockStyle.Fill;
+        lblHastaBilgisi.Anchor = AnchorStyles.Left | AnchorStyles.Right;
         lblHastaBilgisi.Margin = new Padding(3, 4, 3, 4);
         lblHastaBilgisi.Name = "lblHastaBilgisi";
         lblHastaBilgisi.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
         lblHastaBilgisi.Appearance.Options.UseFont = true;
+        // 
+        // lblSikayet
+        // 
+        lblSikayet.Appearance.Options.UseTextOptions = true;
+        lblSikayet.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+        lblSikayet.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
+        lblSikayet.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+        lblSikayet.Margin = new Padding(3, 4, 3, 4);
+        lblSikayet.Name = "lblSikayet";
         // 
         // lblTani
         // 
@@ -185,10 +198,10 @@ partial class MuayeneForm
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         CancelButton = btnVazgec;
-        ClientSize = new Size(760, 534);
+        ClientSize = new Size(760, 570);
         Controls.Add(tablo);
         Controls.Add(pnlButonlar);
-        MinimumSize = new Size(760, 534);
+        MinimumSize = new Size(760, 560);
         MinimizeBox = false;
         Name = "MuayeneForm";
         StartPosition = FormStartPosition.CenterParent;
@@ -208,6 +221,7 @@ partial class MuayeneForm
 
     private TableLayoutPanel tablo;
     private DevExpress.XtraEditors.LabelControl lblHastaBilgisi;
+    private DevExpress.XtraEditors.LabelControl lblSikayet;
     private DevExpress.XtraEditors.LabelControl lblTani;
     private DevExpress.XtraEditors.TextEdit txtTani;
     private DevExpress.XtraEditors.LabelControl lblRecete;

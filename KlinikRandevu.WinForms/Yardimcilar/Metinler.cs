@@ -16,7 +16,10 @@ public static class Metinler
         [RandevuDurumu.Planlandi] = "Planlandı",
         [RandevuDurumu.Tamamlandi] = "Tamamlandı",
         [RandevuDurumu.IptalEdildi] = "İptal edildi",
-        [RandevuDurumu.Gelmedi] = "Gelmedi"
+        [RandevuDurumu.Gelmedi] = "Gelmedi",
+        [Aciliyet.Normal] = "Normal",
+        [Aciliyet.Oncelikli] = "Öncelikli",
+        [Aciliyet.Acil] = "ACİL"
     };
 
     public static string EkranAdi(Enum deger)

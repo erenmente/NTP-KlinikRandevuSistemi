@@ -21,6 +21,11 @@ public partial class MuayeneForm : XtraForm
         Hasta hasta = randevu.Hasta!;
         lblHastaBilgisi.Text = $"{hasta.GorunenAd}, {hasta.Yas} yaşında, {Metinler.EkranAdi(hasta.Cinsiyet)}, {randevu.TarihSaat:dd.MM.yyyy HH:mm}";
 
+        OnDegerlendirme? on = randevu.OnDegerlendirme;
+        lblSikayet.Text = on == null
+            ? "Bu randevu için ön değerlendirme yapılmadı."
+            : $"Şikâyet: {on.Sikayet}\nÖn değerlendirme: {Metinler.EkranAdi(on.Aciliyet)}, {on.Aciklama} ({on.Kaynak})";
+
         if (randevu.Muayene != null)
         {
             txtTani.Text = randevu.Muayene.Tani;

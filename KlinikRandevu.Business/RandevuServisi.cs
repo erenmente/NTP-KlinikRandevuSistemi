@@ -72,8 +72,11 @@ public class RandevuServisi : TemelServis
         return bosSaatler;
     }
 
-    public Randevu RandevuAl(int hastaId, int doktorId, DateOnly gun, TimeOnly saat)
+    public Randevu RandevuAl(int hastaId, int doktorId, DateOnly gun, TimeOnly saat, int? onDegerlendirmeId = null)
     {
+        if (onDegerlendirmeId != null)
+            AcilDegilseDevamEt(onDegerlendirmeId.Value, hastaId);
+
         if (!BosSaatler(doktorId, gun).Contains(saat))
             throw new IsKuraliHatasi("Seçilen saat uygun değil, listeden boş bir saat seçin.");
 
@@ -89,11 +92,26 @@ public class RandevuServisi : TemelServis
         {
             HastaId = hastaId,
             DoktorId = doktorId,
-            TarihSaat = tarihSaat
+            TarihSaat = tarihSaat,
+            OnDegerlendirmeId = onDegerlendirmeId
         };
         db.Randevular.Add(randevu);
         Kaydet(db);
         return randevu;
+    }
+
+    /// <summary>Acil çıkan hasta randevu beklememeli, acil servise gitmelidir.</summary>
+    private void AcilDegilseDevamEt(int onDegerlendirmeId, int hastaId)
+    {
+        using var db = Baglan();
+        OnDegerlendirme sonuc = db.OnDegerlendirmeler.Find(onDegerlendirmeId)
+            ?? throw new IsKuraliHatasi("Ön değerlendirme bulunamadı.");
+
+        if (sonuc.HastaId != hastaId)
+            throw new IsKuraliHatasi("Ön değerlendirme başka bir hastaya ait.");
+
+        if (sonuc.Aciliyet == Aciliyet.Acil)
+            throw new IsKuraliHatasi("Durum acil görünüyor. Randevu verilemez, hastayı acil servise yönlendirin.");
     }
 
     public void IptalEt(int randevuId)
@@ -129,6 +147,7 @@ public class RandevuServisi : TemelServis
             .AsNoTracking()
             .Include(r => r.Hasta)
             .Include(r => r.Doktor!.Bolum)
+            .Include(r => r.OnDegerlendirme)
             .Include(r => r.Muayene);
     }
 }
