@@ -137,6 +137,7 @@ partial class AnaForm
         Name = "AnaForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Klinik Randevu Sistemi";
+        WindowState = FormWindowState.Maximized;
         ((System.ComponentModel.ISupportInitialize)menu).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlUst).EndInit();
         pnlUst.ResumeLayout(false);

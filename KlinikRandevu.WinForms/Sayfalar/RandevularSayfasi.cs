@@ -1,6 +1,5 @@
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
-using DevExpress.XtraReports.UI;
 using KlinikRandevu.Entities;
 using KlinikRandevu.WinForms.Formlar;
 using KlinikRandevu.WinForms.Raporlar;
@@ -44,13 +43,14 @@ public class RandevularSayfasi : ListeSayfasi
 
     protected override object VerileriGetir()
     {
-        DateOnly bugun = DateOnly.FromDateTime(DateTime.Today);
-        (DateOnly baslangic, DateOnly bitis) = _cmbDonem.Text switch
+        DateTime simdi = DateTime.Now;
+        DateTime bugun = DateTime.Today;
+        (DateTime baslangic, DateTime bitis) = _cmbDonem.Text switch
         {
-            Bugun => (bugun, bugun),
-            Gelecek => (bugun, bugun.AddYears(1)),
-            Gecmis => (bugun.AddYears(-10), bugun.AddDays(-1)),
-            _ => (bugun.AddYears(-10), bugun.AddYears(1))
+            Bugun => (bugun, bugun.AddDays(1)),
+            Gelecek => (simdi, simdi.AddYears(1)),
+            Gecmis => (simdi.AddYears(-10), simdi),
+            _ => (simdi.AddYears(-10), simdi.AddYears(1))
         };
 
         int? hastaId = _kisi is Hasta ? _kisi.Id : null;
@@ -127,11 +127,8 @@ public class RandevularSayfasi : ListeSayfasi
         Calistir(() =>
         {
             using MuayeneRaporu rapor = new MuayeneRaporu(randevu);
-            rapor.ExportOptions.PrintPreview.ShowOptionsBeforeExport = false;
-            using ReportPrintTool onizleme = new ReportPrintTool(rapor);
-            onizleme.PreviewRibbonForm.SaveState = false;
-            onizleme.PreviewRibbonForm.WindowState = FormWindowState.Maximized;
-            onizleme.ShowRibbonPreviewDialog();
+            using RaporForm form = new RaporForm(rapor);
+            form.ShowDialog(this);
         });
     }
 }
