@@ -15,6 +15,7 @@ public partial class MuayeneForm : XtraForm
     public MuayeneForm(Servisler servisler, Randevu randevu)
     {
         InitializeComponent();
+        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         _servisler = servisler;
         _randevu = randevu;
 

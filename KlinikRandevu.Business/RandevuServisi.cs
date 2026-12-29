@@ -13,14 +13,14 @@ public class RandevuServisi : TemelServis
     {
     }
 
-    /// <summary>İki tarih arasındaki randevular. Hasta veya doktor verilirse yalnızca onunkiler gelir.</summary>
-    public List<Randevu> Listele(DateOnly baslangic, DateOnly bitis, int? hastaId = null, int? doktorId = null)
+    /// <summary>
+    /// Başlangıç dahil, bitiş hariç iki zaman arasındaki randevular.
+    /// Hasta veya doktor verilirse yalnızca onunkiler gelir.
+    /// </summary>
+    public List<Randevu> Listele(DateTime baslangic, DateTime bitis, int? hastaId = null, int? doktorId = null)
     {
-        DateTime ilk = baslangic.ToDateTime(TimeOnly.MinValue);
-        DateTime son = bitis.AddDays(1).ToDateTime(TimeOnly.MinValue);
-
         using var db = Baglan();
-        IQueryable<Randevu> sorgu = Detayli(db).Where(r => r.TarihSaat >= ilk && r.TarihSaat < son);
+        IQueryable<Randevu> sorgu = Detayli(db).Where(r => r.TarihSaat >= baslangic && r.TarihSaat < bitis);
 
         if (hastaId != null)
             sorgu = sorgu.Where(r => r.HastaId == hastaId);
