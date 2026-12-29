@@ -11,6 +11,7 @@ public partial class GirisForm : XtraForm
     public GirisForm(Servisler servisler)
     {
         InitializeComponent();
+        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         _servisler = servisler;
     }
 
