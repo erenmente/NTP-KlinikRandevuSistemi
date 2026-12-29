@@ -14,8 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Şifreyi içeren ayar dosyası programın yanına kopyalanır, GitHub'a gönderilmez. -->
-    <None Update="ayarlar.json" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="DevExpress.Win.Design" Version="26.2.3" />
   </ItemGroup>
 
 </Project>
