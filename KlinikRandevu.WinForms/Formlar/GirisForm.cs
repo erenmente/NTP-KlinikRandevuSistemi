@@ -31,4 +31,17 @@ public partial class GirisForm : XtraForm
             txtSifre.Focus();
         }
     }
+
+    private void btnHastaKaydi_Click(object? sender, EventArgs e)
+    {
+        Hasta hasta = new Hasta();
+        using HastaForm form = new HastaForm(_servisler, hasta, kendiKaydi: true);
+
+        if (form.ShowDialog(this) == DialogResult.OK)
+        {
+            txtKullaniciAdi.Text = hasta.TcKimlikNo;
+            txtSifre.Focus();
+            Mesaj.Bilgi("Kaydınız oluşturuldu. Şifrenizle giriş yapabilirsiniz.");
+        }
+    }
 }

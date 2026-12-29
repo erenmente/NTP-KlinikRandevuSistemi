@@ -11,8 +11,16 @@ public class Servisler
 
         Veritabani = new VeritabaniServisi(baglanti);
         Giris = new GirisServisi(baglanti);
+        Hastalar = new HastaServisi(baglanti);
+        Doktorlar = new DoktorServisi(baglanti);
+        Sekreterler = new SekreterServisi(baglanti);
+        Bolumler = new BolumServisi(baglanti);
     }
 
     public VeritabaniServisi Veritabani { get; }
     public GirisServisi Giris { get; }
+    public HastaServisi Hastalar { get; }
+    public DoktorServisi Doktorlar { get; }
+    public SekreterServisi Sekreterler { get; }
+    public BolumServisi Bolumler { get; }
 }
