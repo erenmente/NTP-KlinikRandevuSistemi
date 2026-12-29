@@ -89,6 +89,12 @@ public partial class AnaForm : XtraForm
         Close();
     }
 
+    private void btnSifre_Click(object? sender, EventArgs e)
+    {
+        using SifreDegistirForm form = new SifreDegistirForm(_servisler, _kisi);
+        form.ShowDialog(this);
+    }
+
     private void btnCikis_Click(object? sender, EventArgs e)
     {
         CikisYapildi = true;

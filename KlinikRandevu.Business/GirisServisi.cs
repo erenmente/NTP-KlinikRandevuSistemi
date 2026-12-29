@@ -24,6 +24,19 @@ public class GirisServisi : TemelServis
         return kisi;
     }
 
+    /// <summary>Kişinin kendi şifresini değiştirir. Açık kalan ekrandan başkası değiştiremesin diye eski şifre de sorulur.</summary>
+    public void SifreDegistir(int kisiId, string mevcutSifre, string yeniSifre)
+    {
+        using var db = Baglan();
+        Kisi kisi = db.Kisiler.Find(kisiId) ?? throw new IsKuraliHatasi("Hesap bulunamadı.");
+
+        if (!SifreIslemleri.DogruMu(mevcutSifre, kisi.SifreHash))
+            throw new IsKuraliHatasi("Mevcut şifre hatalı.");
+
+        kisi.SifreHash = SifreIslemleri.Hashle(yeniSifre);
+        Kaydet(db);
+    }
+
     /// <summary>Sistemde hiç yönetici yoksa ilk kurulum yapılmalıdır.</summary>
     public bool IlkKurulumGerekliMi()
     {
