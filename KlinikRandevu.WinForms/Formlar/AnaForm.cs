@@ -20,6 +20,7 @@ public partial class AnaForm : XtraForm
 
         lblKisi.Text = kisi.GorunenAd;
         lblRol.Text = Metinler.EkranAdi(kisi.Rol);
+        btnAyarlar.Visible = kisi is Yonetici;
 
         MenuyuDoldur();
         menu.SelectedElement = menu.Elements[0];
@@ -34,10 +35,13 @@ public partial class AnaForm : XtraForm
         // Randevular herkeste var, sayfa kimin açtığına göre kendini ayarlar.
         MenuyeEkle(_kisi is Hasta or Doktor ? "Randevularım" : "Randevular", "bo_scheduler", () => new RandevularSayfasi(_servisler, _kisi));
 
-        if (_kisi.Rol is Rol.Sekreter or Rol.Yonetici)
+        if (_kisi is Sekreter or Yonetici)
+        {
+            MenuyeEkle("Ön değerlendirmeler", "bo_attention", () => new OnDegerlendirmelerSayfasi(_servisler));
             MenuyeEkle("Hastalar", "bo_customer", () => new HastalarSayfasi(_servisler));
+        }
 
-        if (_kisi.Rol == Rol.Yonetici)
+        if (_kisi is Yonetici)
         {
             MenuyeEkle("Doktorlar", "bo_employee", () => new DoktorlarSayfasi(_servisler));
             MenuyeEkle("Bölümler", "bo_department", () => new BolumlerSayfasi(_servisler));
@@ -68,6 +72,17 @@ public partial class AnaForm : XtraForm
         pnlSayfa.Controls.Add(sayfa);
         lblSayfaBasligi.Text = satir.Text;
         sayfa.Yenile();
+    }
+
+    private void btnAyarlar_Click(object? sender, EventArgs e)
+    {
+        using AyarlarForm form = new AyarlarForm(Ayarlar.Oku());
+        if (form.ShowDialog(this) != DialogResult.OK)
+            return;
+
+        Mesaj.Bilgi("Ayarlar kaydedildi. Geçerli olması için yeniden giriş yapın.");
+        CikisYapildi = true;
+        Close();
     }
 
     private void btnCikis_Click(object? sender, EventArgs e)

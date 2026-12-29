@@ -23,21 +23,14 @@ static class Program
         UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
         TurkceMetinler.Uygula();
 
-        Servisler? servisler = VeritabaninaBaglan();
-        if (servisler == null)
-            return;
-
-        if (servisler.Giris.IlkKurulumGerekliMi())
-        {
-            using IlkKurulumForm kurulum = new IlkKurulumForm(servisler);
-            if (kurulum.ShowDialog() != DialogResult.OK)
-                return;
-        }
-
         // Kullanıcı çıkış yaparsa giriş ekranına dönülür, pencereyi kapatırsa program biter.
         bool devam = true;
         while (devam)
         {
+            Servisler? servisler = VeritabaninaBaglan();
+            if (servisler == null || !IlkKurulumuTamamla(servisler))
+                return;
+
             using GirisForm giris = new GirisForm(servisler);
             if (giris.ShowDialog() != DialogResult.OK)
                 return;
@@ -46,6 +39,16 @@ static class Program
             Application.Run(anaForm);
             devam = anaForm.CikisYapildi;
         }
+    }
+
+    /// <summary>Hiç yönetici yoksa ilk hesabı oluşturtur. Kullanıcı vazgeçerse false döner.</summary>
+    private static bool IlkKurulumuTamamla(Servisler servisler)
+    {
+        if (!servisler.Giris.IlkKurulumGerekliMi())
+            return true;
+
+        using IlkKurulumForm kurulum = new IlkKurulumForm(servisler);
+        return kurulum.ShowDialog() == DialogResult.OK;
     }
 
     /// <summary>Bağlantı kurulana kadar bilgileri sorar. Kullanıcı vazgeçerse null döner.</summary>
@@ -57,7 +60,7 @@ static class Program
         {
             if (ayarSor)
             {
-                using BaglantiAyarForm form = new BaglantiAyarForm(Ayarlar.Oku());
+                using AyarlarForm form = new AyarlarForm(Ayarlar.Oku());
                 if (form.ShowDialog() != DialogResult.OK)
                     return null;
             }

@@ -10,6 +10,10 @@ public class Randevu
     public int DoktorId { get; set; }
     public Doktor? Doktor { get; set; }
 
+    /// <summary>Randevu ön değerlendirme yapılmadan alındıysa null olur.</summary>
+    public int? OnDegerlendirmeId { get; set; }
+    public OnDegerlendirme? OnDegerlendirme { get; set; }
+
     public DateTime TarihSaat { get; set; }
 
     public RandevuDurumu Durum { get; set; } = RandevuDurumu.Planlandi;

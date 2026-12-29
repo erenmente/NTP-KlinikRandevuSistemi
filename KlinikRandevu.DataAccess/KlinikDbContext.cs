@@ -20,6 +20,7 @@ public class KlinikDbContext : DbContext
     public DbSet<Yonetici> Yoneticiler { get; set; }
     public DbSet<Bolum> Bolumler { get; set; }
     public DbSet<CalismaSaati> CalismaSaatleri { get; set; }
+    public DbSet<OnDegerlendirme> OnDegerlendirmeler { get; set; }
     public DbSet<Randevu> Randevular { get; set; }
     public DbSet<Muayene> Muayeneler { get; set; }
 
@@ -73,6 +74,17 @@ public class KlinikDbContext : DbContext
         // Bir doktorun aynı saatte iki randevusu olamaz. İptal edilenler (3) sayılmaz, o saat yeniden verilebilir.
         model.Entity<Randevu>().HasIndex(r => new { r.DoktorId, r.TarihSaat }).IsUnique()
             .HasFilter("\"Durum\" <> 3");
+
+        model.Entity<OnDegerlendirme>().HasOne(o => o.Hasta).WithMany().HasForeignKey(o => o.HastaId)
+            .OnDelete(DeleteBehavior.Cascade);
+        model.Entity<OnDegerlendirme>().HasOne(o => o.OnerilenBolum).WithMany().HasForeignKey(o => o.OnerilenBolumId)
+            .OnDelete(DeleteBehavior.SetNull);
+        model.Entity<OnDegerlendirme>().Property(o => o.Sikayet).HasMaxLength(1000);
+        model.Entity<OnDegerlendirme>().Property(o => o.Aciklama).HasMaxLength(1000);
+        model.Entity<OnDegerlendirme>().Property(o => o.Kaynak).HasMaxLength(50);
+        model.Entity<OnDegerlendirme>().Property(o => o.Tarih).HasColumnType("timestamp without time zone");
+        model.Entity<Randevu>().HasOne(r => r.OnDegerlendirme).WithMany().HasForeignKey(r => r.OnDegerlendirmeId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         model.Entity<Muayene>().HasOne<Randevu>().WithOne(r => r.Muayene).HasForeignKey<Muayene>(m => m.RandevuId)
             .OnDelete(DeleteBehavior.Cascade);

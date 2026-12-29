@@ -2,6 +2,7 @@ using System.Data.Common;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using KlinikRandevu.Business.Triyaj;
 
 namespace KlinikRandevu.WinForms.Yardimcilar;
 
@@ -19,6 +20,10 @@ public class Ayarlar
     public string Veritabani { get; set; } = "klinik_randevu";
     public string KullaniciAdi { get; set; } = "postgres";
     public string Sifre { get; set; } = "";
+
+    /// <summary>console.groq.com adresinden alınan ücretsiz anahtar. Boşsa yapay zeka kullanılmaz.</summary>
+    public string GroqAnahtari { get; set; } = "";
+    public string GroqModeli { get; set; } = GroqTriyajServisi.VarsayilanModel;
 
     /// <summary>PostgreSQL'e bağlanmak için gereken bilgilerin tek satırlık hâli.</summary>
     [JsonIgnore]

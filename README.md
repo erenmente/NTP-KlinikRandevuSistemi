@@ -3,7 +3,7 @@
 Yapay zeka destekli klinik randevu ve ön değerlendirme (triyaj) masaüstü uygulaması.
 Nesne Tabanlı Programlama dersi dönem projesidir.
 
-> **Durum:** Geliştirme aşamasında. Kayıt ekranları, randevu, muayene ve PDF raporu hazır. Sırada yapay zeka ön değerlendirmesi var.
+> **Durum:** Geliştirme aşamasında. Kayıt, randevu, muayene, PDF raporu ve yapay zeka ön değerlendirmesi hazır.
 
 ## Mimari
 
@@ -21,7 +21,7 @@ Ekranlar veritabanına doğrudan erişmez, her istek Business katmanından geçe
 - C# / .NET 10, Windows Forms
 - DevExpress WinForms 26.2 (NuGet)
 - PostgreSQL 18, Entity Framework Core 10
-- Planlanan: Groq API
+- Groq API (`openai/gpt-oss-120b`)
 
 ## Çalıştırma
 

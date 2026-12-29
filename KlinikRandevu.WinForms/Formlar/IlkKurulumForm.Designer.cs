@@ -95,7 +95,7 @@ partial class IlkKurulumForm
         lblAciklama.Appearance.Options.UseTextOptions = true;
         lblAciklama.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
         lblAciklama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
-        lblAciklama.Dock = DockStyle.Fill;
+        lblAciklama.Anchor = AnchorStyles.Left | AnchorStyles.Right;
         lblAciklama.Margin = new Padding(3, 4, 3, 4);
         lblAciklama.Name = "lblAciklama";
         lblAciklama.Text = "Sistemde henüz yönetici yok. İlk yönetici hesabını oluşturun.";

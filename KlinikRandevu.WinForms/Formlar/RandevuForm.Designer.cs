@@ -31,6 +31,10 @@ partial class RandevuForm
         lblHasta = new DevExpress.XtraEditors.LabelControl();
         slkHasta = new DevExpress.XtraEditors.SearchLookUpEdit();
         slkHastaGorunum = new DevExpress.XtraGrid.Views.Grid.GridView();
+        lblSikayet = new DevExpress.XtraEditors.LabelControl();
+        memSikayet = new DevExpress.XtraEditors.MemoEdit();
+        btnDegerlendir = new DevExpress.XtraEditors.SimpleButton();
+        lblSonuc = new DevExpress.XtraEditors.LabelControl();
         lblBolum = new DevExpress.XtraEditors.LabelControl();
         lkpBolum = new DevExpress.XtraEditors.LookUpEdit();
         lblDoktor = new DevExpress.XtraEditors.LabelControl();
@@ -46,6 +50,7 @@ partial class RandevuForm
         tablo.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)slkHasta.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)slkHastaGorunum).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)memSikayet.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)lkpBolum.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)lkpDoktor.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)dtGun.Properties).BeginInit();
@@ -61,21 +66,30 @@ partial class RandevuForm
         tablo.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         tablo.Controls.Add(lblHasta, 0, 0);
         tablo.Controls.Add(slkHasta, 1, 0);
-        tablo.Controls.Add(lblBolum, 0, 1);
-        tablo.Controls.Add(lkpBolum, 1, 1);
-        tablo.Controls.Add(lblDoktor, 0, 2);
-        tablo.Controls.Add(lkpDoktor, 1, 2);
-        tablo.Controls.Add(lblun, 0, 3);
-        tablo.Controls.Add(dtGun, 1, 3);
-        tablo.Controls.Add(lblSaat, 0, 4);
-        tablo.Controls.Add(cmbSaat, 1, 4);
-        tablo.Controls.Add(lblBilgi, 0, 5);
+        tablo.Controls.Add(lblSikayet, 0, 1);
+        tablo.Controls.Add(memSikayet, 1, 1);
+        tablo.Controls.Add(btnDegerlendir, 0, 2);
+        tablo.SetColumnSpan(btnDegerlendir, 2);
+        tablo.Controls.Add(lblSonuc, 0, 3);
+        tablo.SetColumnSpan(lblSonuc, 2);
+        tablo.Controls.Add(lblBolum, 0, 4);
+        tablo.Controls.Add(lkpBolum, 1, 4);
+        tablo.Controls.Add(lblDoktor, 0, 5);
+        tablo.Controls.Add(lkpDoktor, 1, 5);
+        tablo.Controls.Add(lblun, 0, 6);
+        tablo.Controls.Add(dtGun, 1, 6);
+        tablo.Controls.Add(lblSaat, 0, 7);
+        tablo.Controls.Add(cmbSaat, 1, 7);
+        tablo.Controls.Add(lblBilgi, 0, 8);
         tablo.SetColumnSpan(lblBilgi, 2);
         tablo.Dock = DockStyle.Fill;
         tablo.Name = "tablo";
         tablo.Padding = new Padding(16, 14, 16, 4);
-        tablo.RowCount = 7;
+        tablo.RowCount = 10;
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+        tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 84F));
+        tablo.RowStyles.Add(new RowStyle());
+        tablo.RowStyles.Add(new RowStyle());
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
@@ -115,6 +129,44 @@ partial class RandevuForm
         slkHasta.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         slkHasta.Properties.NullText = "Seçiniz";
         slkHasta.Properties.PopupView = slkHastaGorunum;
+        slkHasta.EditValueChanged += slkHasta_EditValueChanged;
+        // 
+        // lblSikayet
+        // 
+        lblSikayet.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+        lblSikayet.Margin = new Padding(3, 8, 12, 3);
+        lblSikayet.Name = "lblSikayet";
+        lblSikayet.Text = "Şikâyet";
+        // 
+        // memSikayet
+        // 
+        memSikayet.Dock = DockStyle.Fill;
+        memSikayet.Margin = new Padding(3, 4, 3, 4);
+        memSikayet.Name = "memSikayet";
+        memSikayet.Properties.MaxLength = 1000;
+        memSikayet.EditValueChanged += memSikayet_EditValueChanged;
+        // 
+        // btnDegerlendir
+        // 
+        btnDegerlendir.Anchor = AnchorStyles.Right;
+        btnDegerlendir.AutoSize = true;
+        btnDegerlendir.Padding = new Padding(12, 4, 12, 4);
+        btnDegerlendir.Margin = new Padding(3, 4, 3, 4);
+        btnDegerlendir.Name = "btnDegerlendir";
+        btnDegerlendir.Text = "Ön değerlendirme yap";
+        btnDegerlendir.Click += btnDegerlendir_Click;
+        // 
+        // lblSonuc
+        // 
+        lblSonuc.Appearance.Options.UseTextOptions = true;
+        lblSonuc.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+        lblSonuc.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
+        lblSonuc.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+        lblSonuc.Margin = new Padding(3, 4, 3, 4);
+        lblSonuc.Name = "lblSonuc";
+        lblSonuc.Appearance.Options.UseBackColor = true;
+        lblSonuc.Appearance.Options.UseForeColor = true;
+        lblSonuc.Padding = new Padding(10);
         // 
         // lblBolum
         // 
@@ -183,7 +235,7 @@ partial class RandevuForm
         lblBilgi.Appearance.Options.UseTextOptions = true;
         lblBilgi.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
         lblBilgi.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
-        lblBilgi.Dock = DockStyle.Fill;
+        lblBilgi.Anchor = AnchorStyles.Left | AnchorStyles.Right;
         lblBilgi.Margin = new Padding(3, 4, 3, 4);
         lblBilgi.Name = "lblBilgi";
         // 
@@ -205,11 +257,11 @@ partial class RandevuForm
         // 
         // RandevuForm
         // 
-        AcceptButton = btnKaydet;
+        // Çok satırlı kutularda Enter yeni satır açsın diye AcceptButton atanmadı.
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         CancelButton = btnVazgec;
-        ClientSize = new Size(500, 296);
+        ClientSize = new Size(560, 536);
         Controls.Add(tablo);
         Controls.Add(pnlButonlar);
         FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -221,6 +273,7 @@ partial class RandevuForm
         tablo.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)slkHasta.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)slkHastaGorunum).EndInit();
+        ((System.ComponentModel.ISupportInitialize)memSikayet.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)lkpBolum.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)lkpDoktor.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)dtGun.Properties).EndInit();
@@ -237,6 +290,10 @@ partial class RandevuForm
     private DevExpress.XtraEditors.LabelControl lblHasta;
     private DevExpress.XtraEditors.SearchLookUpEdit slkHasta;
     private DevExpress.XtraGrid.Views.Grid.GridView slkHastaGorunum;
+    private DevExpress.XtraEditors.LabelControl lblSikayet;
+    private DevExpress.XtraEditors.MemoEdit memSikayet;
+    private DevExpress.XtraEditors.SimpleButton btnDegerlendir;
+    private DevExpress.XtraEditors.LabelControl lblSonuc;
     private DevExpress.XtraEditors.LabelControl lblBolum;
     private DevExpress.XtraEditors.LookUpEdit lkpBolum;
     private DevExpress.XtraEditors.LabelControl lblDoktor;

@@ -1,4 +1,5 @@
 using KlinikRandevu.Business;
+using KlinikRandevu.Business.Triyaj;
 
 namespace KlinikRandevu.WinForms.Yardimcilar;
 
@@ -17,6 +18,7 @@ public class Servisler
         Bolumler = new BolumServisi(baglanti);
         Randevular = new RandevuServisi(baglanti);
         Muayeneler = new MuayeneServisi(baglanti);
+        OnDegerlendirmeler = new OnDegerlendirmeServisi(baglanti, YapayZekayiHazirla(ayarlar));
     }
 
     public VeritabaniServisi Veritabani { get; }
@@ -27,4 +29,14 @@ public class Servisler
     public BolumServisi Bolumler { get; }
     public RandevuServisi Randevular { get; }
     public MuayeneServisi Muayeneler { get; }
+    public OnDegerlendirmeServisi OnDegerlendirmeler { get; }
+
+    /// <summary>Anahtar girilmemişse null döner, o zaman yalnızca kural tabanlı servis çalışır.</summary>
+    private static ITriyajServisi? YapayZekayiHazirla(Ayarlar ayarlar)
+    {
+        if (ayarlar.GroqAnahtari == "")
+            return null;
+
+        return new GroqTriyajServisi(ayarlar.GroqAnahtari, ayarlar.GroqModeli);
+    }
 }
