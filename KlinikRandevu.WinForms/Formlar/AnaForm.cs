@@ -1,6 +1,7 @@
 using DevExpress.XtraBars.Navigation;
 using DevExpress.XtraEditors;
 using KlinikRandevu.Entities;
+using KlinikRandevu.WinForms.Sayfalar;
 using KlinikRandevu.WinForms.Yardimcilar;
 
 namespace KlinikRandevu.WinForms.Formlar;
@@ -21,6 +22,11 @@ public partial class AnaForm : XtraForm
         lblRol.Text = RolAdi(kisi.Rol);
 
         MenuyuDoldur();
+        if (menu.Elements.Count > 0)
+        {
+            menu.SelectedElement = menu.Elements[0];
+            SayfaAc(menu.Elements[0]);
+        }
     }
 
     /// <summary>true ise program kapanmaz, giriş ekranına dönülür.</summary>
@@ -28,20 +34,50 @@ public partial class AnaForm : XtraForm
 
     private void MenuyuDoldur()
     {
-        AccordionControlElement cikis = MenuyeEkle("Çıkış yap", "svgimages/outlook%20inspired/close.svg");
-        cikis.Click += (_, _) =>
+        switch (_kisi.Rol)
         {
-            CikisYapildi = true;
-            Close();
-        };
+            case Rol.Yonetici:
+                MenuyeEkle("Doktorlar", "bo_employee", () => new DoktorlarSayfasi(_servisler));
+                MenuyeEkle("Bölümler", "bo_department", () => new BolumlerSayfasi(_servisler));
+                MenuyeEkle("Sekreterler", "bo_user", () => new SekreterlerSayfasi(_servisler));
+                MenuyeEkle("Hastalar", "bo_customer", () => new HastalarSayfasi(_servisler));
+                break;
+
+            case Rol.Sekreter:
+                MenuyeEkle("Hastalar", "bo_customer", () => new HastalarSayfasi(_servisler));
+                break;
+        }
     }
 
-    private AccordionControlElement MenuyeEkle(string metin, string simge)
+    /// <summary>
+    /// Menüye bir satır ekler. sayfaOlustur, satıra tıklanınca hangi sayfanın açılacağını söyler;
+    /// sayfa ancak o zaman oluşturulur.
+    /// </summary>
+    private void MenuyeEkle(string metin, string simge, Func<SayfaTemeli> sayfaOlustur)
     {
-        AccordionControlElement satir = new AccordionControlElement(ElementStyle.Item) { Text = metin };
-        satir.ImageOptions.ImageUri.Uri = simge;
+        AccordionControlElement satir = new AccordionControlElement(ElementStyle.Item) { Text = metin, Tag = sayfaOlustur };
+        satir.ImageOptions.ImageUri.Uri = $"svgimages/business%20objects/{simge}.svg";
+        satir.Click += (_, _) => SayfaAc(satir);
         menu.Elements.Add(satir);
-        return satir;
+    }
+
+    private void SayfaAc(AccordionControlElement satir)
+    {
+        // Önceki sayfa kapatılır, bellekte kalmaz.
+        while (pnlSayfa.Controls.Count > 0)
+            pnlSayfa.Controls[0].Dispose();
+
+        SayfaTemeli sayfa = ((Func<SayfaTemeli>)satir.Tag!)();
+        sayfa.Dock = DockStyle.Fill;
+        pnlSayfa.Controls.Add(sayfa);
+        lblSayfaBasligi.Text = satir.Text;
+        sayfa.Yenile();
+    }
+
+    private void btnCikis_Click(object? sender, EventArgs e)
+    {
+        CikisYapildi = true;
+        Close();
     }
 
     private static string RolAdi(Rol rol)

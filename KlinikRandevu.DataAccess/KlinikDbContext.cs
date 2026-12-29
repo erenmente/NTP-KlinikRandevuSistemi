@@ -19,6 +19,7 @@ public class KlinikDbContext : DbContext
     public DbSet<Sekreter> Sekreterler { get; set; }
     public DbSet<Yonetici> Yoneticiler { get; set; }
     public DbSet<Bolum> Bolumler { get; set; }
+    public DbSet<CalismaSaati> CalismaSaatleri { get; set; }
 
     /// <summary>Veritabanı veya eksik tablolar varsa oluşturur, varsa dokunmaz.</summary>
     public void TablolariHazirla()
@@ -55,6 +56,10 @@ public class KlinikDbContext : DbContext
         // İçinde doktor olan bölüm silinemez.
         model.Entity<Doktor>().HasOne(d => d.Bolum).WithMany().HasForeignKey(d => d.BolumId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Bir doktorun birden çok çalışma günü olur. Doktor silinirse saatleri de silinir.
+        model.Entity<Doktor>().HasMany(d => d.CalismaSaatleri).WithOne().HasForeignKey(c => c.DoktorId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         model.Entity<Bolum>().Property(b => b.Ad).HasMaxLength(50);
         model.Entity<Bolum>().HasIndex(b => b.Ad).IsUnique();

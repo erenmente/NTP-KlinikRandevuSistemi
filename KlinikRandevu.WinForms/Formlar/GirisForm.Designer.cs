@@ -36,6 +36,7 @@ partial class GirisForm
         txtSifre = new DevExpress.XtraEditors.TextEdit();
         pnlButonlar = new FlowLayoutPanel();
         btnGiris = new DevExpress.XtraEditors.SimpleButton();
+        btnHastaKaydi = new DevExpress.XtraEditors.SimpleButton();
         tablo.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)txtKullaniciAdi.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtSifre.Properties).BeginInit();
@@ -68,6 +69,7 @@ partial class GirisForm
         // pnlButonlar
         // 
         pnlButonlar.Controls.Add(btnGiris);
+        pnlButonlar.Controls.Add(btnHastaKaydi);
         pnlButonlar.AutoSize = true;
         pnlButonlar.Dock = DockStyle.Bottom;
         pnlButonlar.FlowDirection = FlowDirection.RightToLeft;
@@ -131,6 +133,14 @@ partial class GirisForm
         btnGiris.Text = "Giriş yap";
         btnGiris.Click += btnGiris_Click;
         // 
+        // btnHastaKaydi
+        // 
+        btnHastaKaydi.Margin = new Padding(3);
+        btnHastaKaydi.Name = "btnHastaKaydi";
+        btnHastaKaydi.Size = new Size(180, 32);
+        btnHastaKaydi.Text = "Hasta olarak kaydol";
+        btnHastaKaydi.Click += btnHastaKaydi_Click;
+        // 
         // GirisForm
         // 
         AcceptButton = btnGiris;
@@ -164,4 +174,5 @@ partial class GirisForm
     private DevExpress.XtraEditors.TextEdit txtSifre;
     private FlowLayoutPanel pnlButonlar;
     private DevExpress.XtraEditors.SimpleButton btnGiris;
+    private DevExpress.XtraEditors.SimpleButton btnHastaKaydi;
 }

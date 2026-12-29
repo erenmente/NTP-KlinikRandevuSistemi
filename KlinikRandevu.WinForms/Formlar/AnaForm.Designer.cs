@@ -32,6 +32,7 @@ partial class AnaForm
         lblSayfaBasligi = new DevExpress.XtraEditors.LabelControl();
         lblKisi = new DevExpress.XtraEditors.LabelControl();
         lblRol = new DevExpress.XtraEditors.LabelControl();
+        btnCikis = new DevExpress.XtraEditors.SimpleButton();
         pnlSayfa = new DevExpress.XtraEditors.PanelControl();
         ((System.ComponentModel.ISupportInitialize)menu).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pnlUst).BeginInit();
@@ -52,6 +53,7 @@ partial class AnaForm
         pnlUst.Controls.Add(lblSayfaBasligi);
         pnlUst.Controls.Add(lblKisi);
         pnlUst.Controls.Add(lblRol);
+        pnlUst.Controls.Add(btnCikis);
         pnlUst.Dock = DockStyle.Top;
         pnlUst.Name = "pnlUst";
         pnlUst.Size = new Size(970, 64);
@@ -72,7 +74,7 @@ partial class AnaForm
         lblKisi.Appearance.Options.UseTextOptions = true;
         lblKisi.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
         lblKisi.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblKisi.Location = new Point(654, 12);
+        lblKisi.Location = new Point(544, 12);
         lblKisi.Name = "lblKisi";
         lblKisi.Size = new Size(300, 20);
         // 
@@ -82,9 +84,18 @@ partial class AnaForm
         lblRol.Appearance.Options.UseTextOptions = true;
         lblRol.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
         lblRol.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblRol.Location = new Point(654, 33);
+        lblRol.Location = new Point(544, 33);
         lblRol.Name = "lblRol";
         lblRol.Size = new Size(300, 20);
+        // 
+        // btnCikis
+        // 
+        btnCikis.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnCikis.Location = new Point(858, 16);
+        btnCikis.Name = "btnCikis";
+        btnCikis.Size = new Size(96, 32);
+        btnCikis.Text = "Çıkış yap";
+        btnCikis.Click += btnCikis_Click;
         // 
         // pnlSayfa
         // 
@@ -119,5 +130,6 @@ partial class AnaForm
     private DevExpress.XtraEditors.LabelControl lblSayfaBasligi;
     private DevExpress.XtraEditors.LabelControl lblKisi;
     private DevExpress.XtraEditors.LabelControl lblRol;
+    private DevExpress.XtraEditors.SimpleButton btnCikis;
     private DevExpress.XtraEditors.PanelControl pnlSayfa;
 }

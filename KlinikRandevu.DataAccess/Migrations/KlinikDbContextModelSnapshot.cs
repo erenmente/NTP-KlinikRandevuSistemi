@@ -70,6 +70,33 @@ namespace KlinikRandevu.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("KlinikRandevu.Entities.CalismaSaati", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<TimeOnly>("Baslangic")
+                        .HasColumnType("time without time zone");
+
+                    b.Property<TimeOnly>("Bitis")
+                        .HasColumnType("time without time zone");
+
+                    b.Property<int>("DoktorId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Gun")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DoktorId");
+
+                    b.ToTable("CalismaSaatleri");
+                });
+
             modelBuilder.Entity("KlinikRandevu.Entities.Kisi", b =>
                 {
                     b.Property<int>("Id")
@@ -174,6 +201,15 @@ namespace KlinikRandevu.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("KlinikRandevu.Entities.CalismaSaati", b =>
+                {
+                    b.HasOne("KlinikRandevu.Entities.Doktor", null)
+                        .WithMany("CalismaSaatleri")
+                        .HasForeignKey("DoktorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("KlinikRandevu.Entities.Doktor", b =>
                 {
                     b.HasOne("KlinikRandevu.Entities.Bolum", "Bolum")
@@ -216,6 +252,11 @@ namespace KlinikRandevu.DataAccess.Migrations
                         .HasForeignKey("KlinikRandevu.Entities.Yonetici", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("KlinikRandevu.Entities.Doktor", b =>
+                {
+                    b.Navigation("CalismaSaatleri");
                 });
 #pragma warning restore 612, 618
         }
