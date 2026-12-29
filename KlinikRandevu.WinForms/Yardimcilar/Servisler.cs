@@ -18,6 +18,8 @@ public class Servisler
         Bolumler = new BolumServisi(baglanti);
         Randevular = new RandevuServisi(baglanti);
         Muayeneler = new MuayeneServisi(baglanti);
+        Ozet = new OzetServisi(baglanti);
+        OrnekVeri = new OrnekVeriServisi(baglanti);
         OnDegerlendirmeler = new OnDegerlendirmeServisi(baglanti, YapayZekayiHazirla(ayarlar));
     }
 
@@ -29,6 +31,8 @@ public class Servisler
     public BolumServisi Bolumler { get; }
     public RandevuServisi Randevular { get; }
     public MuayeneServisi Muayeneler { get; }
+    public OzetServisi Ozet { get; }
+    public OrnekVeriServisi OrnekVeri { get; }
     public OnDegerlendirmeServisi OnDegerlendirmeler { get; }
 
     /// <summary>Anahtar girilmemişse null döner, o zaman yalnızca kural tabanlı servis çalışır.</summary>

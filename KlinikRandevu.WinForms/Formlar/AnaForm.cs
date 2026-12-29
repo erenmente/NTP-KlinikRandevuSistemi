@@ -15,6 +15,7 @@ public partial class AnaForm : XtraForm
     public AnaForm(Servisler servisler, Kisi kisi)
     {
         InitializeComponent();
+        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         _servisler = servisler;
         _kisi = kisi;
 
@@ -32,6 +33,9 @@ public partial class AnaForm : XtraForm
 
     private void MenuyuDoldur()
     {
+        if (_kisi is Yonetici)
+            MenuyeEkle("Özet", "bo_dashboard", () => new OzetSayfasi(_servisler));
+
         // Randevular herkeste var, sayfa kimin açtığına göre kendini ayarlar.
         MenuyeEkle(_kisi is Hasta or Doktor ? "Randevularım" : "Randevular", "bo_scheduler", () => new RandevularSayfasi(_servisler, _kisi));
 
