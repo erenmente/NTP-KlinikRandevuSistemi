@@ -12,7 +12,8 @@ public abstract class TemelServis
     {
         ["IX_Hastalar_TcKimlikNo"] = "Bu TC kimlik numarasıyla kayıtlı bir hasta zaten var.",
         ["IX_Kullanicilar_KullaniciAdi"] = "Bu kullanıcı adı kullanılıyor, başka bir ad seçin.",
-        ["IX_Bolumler_Ad"] = "Bu adda bir bölüm zaten var."
+        ["IX_Bolumler_Ad"] = "Bu adda bir bölüm zaten var.",
+        ["IX_Randevular_DoktorId_TarihSaat"] = "Bu saat az önce doldu, başka bir saat seçin."
     };
 
     private readonly string _baglantiCumlesi;

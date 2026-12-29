@@ -113,6 +113,7 @@ partial class ListeSayfasi
         gorunum.OptionsSelection.EnableAppearanceFocusedCell = false;
         gorunum.OptionsView.ShowGroupPanel = false;
         gorunum.OptionsView.ShowIndicator = false;
+        gorunum.CustomColumnDisplayText += gorunum_CustomColumnDisplayText;
         gorunum.DoubleClick += gorunum_DoubleClick;
         // 
         // ListeSayfasi

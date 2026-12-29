@@ -1,6 +1,7 @@
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Columns;
+using DevExpress.XtraGrid.Views.Base;
 using KlinikRandevu.WinForms.Yardimcilar;
 
 namespace KlinikRandevu.WinForms.Sayfalar;
@@ -18,6 +19,9 @@ public partial class ListeSayfasi : SayfaTemeli
 
     /// <summary>Tabloda seçili satırdaki kayıt. Seçim yoksa null.</summary>
     protected object? SeciliKayit => gorunum.GetFocusedRow();
+
+    /// <summary>Sil düğmesine basılınca sorulan soru.</summary>
+    protected virtual string SilmeSorusu => "Seçili kayıt silinsin mi? Bu işlem geri alınamaz.";
 
     public override void Yenile()
     {
@@ -60,8 +64,13 @@ public partial class ListeSayfasi : SayfaTemeli
         dugme.ImageOptions.ImageUri.Uri = simge;
         dugme.ImageOptions.SvgImageSize = btnYeni.ImageOptions.SvgImageSize;
         dugme.Click += (_, _) => tiklaninca();
-        pnlDugmeler.Controls.Add(dugme);
+        DugmelereEkle(dugme);
         return dugme;
+    }
+
+    protected void DugmelereEkle(Control kontrol)
+    {
+        pnlDugmeler.Controls.Add(kontrol);
     }
 
     private void btnYeni_Click(object? sender, EventArgs e)
@@ -90,7 +99,7 @@ public partial class ListeSayfasi : SayfaTemeli
             return;
         }
 
-        if (!Mesaj.Onayla("Seçili kayıt silinsin mi? Bu işlem geri alınamaz."))
+        if (!Mesaj.Onayla(SilmeSorusu))
             return;
 
         if (Calistir(() => KaydiSil(SeciliKayit)))
@@ -111,5 +120,11 @@ public partial class ListeSayfasi : SayfaTemeli
         Point nokta = tablo.PointToClient(MousePosition);
         if (btnDuzenle.Visible && gorunum.CalcHitInfo(nokta).InRow)
             btnDuzenle.PerformClick();
+    }
+
+    private void gorunum_CustomColumnDisplayText(object? sender, CustomColumnDisplayTextEventArgs e)
+    {
+        if (e.Value is Enum deger)
+            e.DisplayText = Metinler.EkranAdi(deger);
     }
 }

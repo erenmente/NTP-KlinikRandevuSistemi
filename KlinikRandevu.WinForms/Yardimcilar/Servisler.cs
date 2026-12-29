@@ -15,6 +15,8 @@ public class Servisler
         Doktorlar = new DoktorServisi(baglanti);
         Sekreterler = new SekreterServisi(baglanti);
         Bolumler = new BolumServisi(baglanti);
+        Randevular = new RandevuServisi(baglanti);
+        Muayeneler = new MuayeneServisi(baglanti);
     }
 
     public VeritabaniServisi Veritabani { get; }
@@ -23,4 +25,6 @@ public class Servisler
     public DoktorServisi Doktorlar { get; }
     public SekreterServisi Sekreterler { get; }
     public BolumServisi Bolumler { get; }
+    public RandevuServisi Randevular { get; }
+    public MuayeneServisi Muayeneler { get; }
 }
