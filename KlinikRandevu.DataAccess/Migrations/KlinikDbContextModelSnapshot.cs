@@ -133,6 +133,74 @@ namespace KlinikRandevu.DataAccess.Migrations
                     b.UseTptMappingStrategy();
                 });
 
+            modelBuilder.Entity("KlinikRandevu.Entities.Muayene", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("KayitTarihi")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Notlar")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<int>("RandevuId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Recete")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("Tani")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RandevuId")
+                        .IsUnique();
+
+                    b.ToTable("Muayeneler");
+                });
+
+            modelBuilder.Entity("KlinikRandevu.Entities.Randevu", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DoktorId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Durum")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("HastaId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("TarihSaat")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HastaId");
+
+                    b.HasIndex("DoktorId", "TarihSaat")
+                        .IsUnique()
+                        .HasFilter("\"Durum\" <> 3");
+
+                    b.ToTable("Randevular");
+                });
+
             modelBuilder.Entity("KlinikRandevu.Entities.Doktor", b =>
                 {
                     b.HasBaseType("KlinikRandevu.Entities.Kisi");
@@ -210,6 +278,34 @@ namespace KlinikRandevu.DataAccess.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("KlinikRandevu.Entities.Muayene", b =>
+                {
+                    b.HasOne("KlinikRandevu.Entities.Randevu", null)
+                        .WithOne("Muayene")
+                        .HasForeignKey("KlinikRandevu.Entities.Muayene", "RandevuId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("KlinikRandevu.Entities.Randevu", b =>
+                {
+                    b.HasOne("KlinikRandevu.Entities.Doktor", "Doktor")
+                        .WithMany()
+                        .HasForeignKey("DoktorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("KlinikRandevu.Entities.Hasta", "Hasta")
+                        .WithMany()
+                        .HasForeignKey("HastaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Doktor");
+
+                    b.Navigation("Hasta");
+                });
+
             modelBuilder.Entity("KlinikRandevu.Entities.Doktor", b =>
                 {
                     b.HasOne("KlinikRandevu.Entities.Bolum", "Bolum")
@@ -252,6 +348,11 @@ namespace KlinikRandevu.DataAccess.Migrations
                         .HasForeignKey("KlinikRandevu.Entities.Yonetici", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("KlinikRandevu.Entities.Randevu", b =>
+                {
+                    b.Navigation("Muayene");
                 });
 
             modelBuilder.Entity("KlinikRandevu.Entities.Doktor", b =>

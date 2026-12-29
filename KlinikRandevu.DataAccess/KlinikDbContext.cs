@@ -20,6 +20,8 @@ public class KlinikDbContext : DbContext
     public DbSet<Yonetici> Yoneticiler { get; set; }
     public DbSet<Bolum> Bolumler { get; set; }
     public DbSet<CalismaSaati> CalismaSaatleri { get; set; }
+    public DbSet<Randevu> Randevular { get; set; }
+    public DbSet<Muayene> Muayeneler { get; set; }
 
     /// <summary>Veritabanı veya eksik tablolar varsa oluşturur, varsa dokunmaz.</summary>
     public void TablolariHazirla()
@@ -60,6 +62,24 @@ public class KlinikDbContext : DbContext
         // Bir doktorun birden çok çalışma günü olur. Doktor silinirse saatleri de silinir.
         model.Entity<Doktor>().HasMany(d => d.CalismaSaatleri).WithOne().HasForeignKey(c => c.DoktorId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        // Randevusu olan hasta veya doktor silinemez, geçmiş kayıtlar korunur.
+        model.Entity<Randevu>().HasOne(r => r.Hasta).WithMany().HasForeignKey(r => r.HastaId)
+            .OnDelete(DeleteBehavior.Restrict);
+        model.Entity<Randevu>().HasOne(r => r.Doktor).WithMany().HasForeignKey(r => r.DoktorId)
+            .OnDelete(DeleteBehavior.Restrict);
+        model.Entity<Randevu>().Property(r => r.TarihSaat).HasColumnType("timestamp without time zone");
+
+        // Bir doktorun aynı saatte iki randevusu olamaz. İptal edilenler (3) sayılmaz, o saat yeniden verilebilir.
+        model.Entity<Randevu>().HasIndex(r => new { r.DoktorId, r.TarihSaat }).IsUnique()
+            .HasFilter("\"Durum\" <> 3");
+
+        model.Entity<Muayene>().HasOne<Randevu>().WithOne(r => r.Muayene).HasForeignKey<Muayene>(m => m.RandevuId)
+            .OnDelete(DeleteBehavior.Cascade);
+        model.Entity<Muayene>().Property(m => m.Tani).HasMaxLength(500);
+        model.Entity<Muayene>().Property(m => m.Recete).HasMaxLength(2000);
+        model.Entity<Muayene>().Property(m => m.Notlar).HasMaxLength(2000);
+        model.Entity<Muayene>().Property(m => m.KayitTarihi).HasColumnType("timestamp without time zone");
 
         model.Entity<Bolum>().Property(b => b.Ad).HasMaxLength(50);
         model.Entity<Bolum>().HasIndex(b => b.Ad).IsUnique();

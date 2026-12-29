@@ -19,14 +19,11 @@ public partial class AnaForm : XtraForm
         _kisi = kisi;
 
         lblKisi.Text = kisi.GorunenAd;
-        lblRol.Text = RolAdi(kisi.Rol);
+        lblRol.Text = Metinler.EkranAdi(kisi.Rol);
 
         MenuyuDoldur();
-        if (menu.Elements.Count > 0)
-        {
-            menu.SelectedElement = menu.Elements[0];
-            SayfaAc(menu.Elements[0]);
-        }
+        menu.SelectedElement = menu.Elements[0];
+        SayfaAc(menu.Elements[0]);
     }
 
     /// <summary>true ise program kapanmaz, giriş ekranına dönülür.</summary>
@@ -34,18 +31,17 @@ public partial class AnaForm : XtraForm
 
     private void MenuyuDoldur()
     {
-        switch (_kisi.Rol)
-        {
-            case Rol.Yonetici:
-                MenuyeEkle("Doktorlar", "bo_employee", () => new DoktorlarSayfasi(_servisler));
-                MenuyeEkle("Bölümler", "bo_department", () => new BolumlerSayfasi(_servisler));
-                MenuyeEkle("Sekreterler", "bo_user", () => new SekreterlerSayfasi(_servisler));
-                MenuyeEkle("Hastalar", "bo_customer", () => new HastalarSayfasi(_servisler));
-                break;
+        // Randevular herkeste var, sayfa kimin açtığına göre kendini ayarlar.
+        MenuyeEkle(_kisi is Hasta or Doktor ? "Randevularım" : "Randevular", "bo_scheduler", () => new RandevularSayfasi(_servisler, _kisi));
 
-            case Rol.Sekreter:
-                MenuyeEkle("Hastalar", "bo_customer", () => new HastalarSayfasi(_servisler));
-                break;
+        if (_kisi.Rol is Rol.Sekreter or Rol.Yonetici)
+            MenuyeEkle("Hastalar", "bo_customer", () => new HastalarSayfasi(_servisler));
+
+        if (_kisi.Rol == Rol.Yonetici)
+        {
+            MenuyeEkle("Doktorlar", "bo_employee", () => new DoktorlarSayfasi(_servisler));
+            MenuyeEkle("Bölümler", "bo_department", () => new BolumlerSayfasi(_servisler));
+            MenuyeEkle("Sekreterler", "bo_user", () => new SekreterlerSayfasi(_servisler));
         }
     }
 
@@ -78,16 +74,5 @@ public partial class AnaForm : XtraForm
     {
         CikisYapildi = true;
         Close();
-    }
-
-    private static string RolAdi(Rol rol)
-    {
-        return rol switch
-        {
-            Rol.Yonetici => "Yönetici",
-            Rol.Sekreter => "Sekreter",
-            Rol.Doktor => "Doktor",
-            _ => "Hasta"
-        };
     }
 }
