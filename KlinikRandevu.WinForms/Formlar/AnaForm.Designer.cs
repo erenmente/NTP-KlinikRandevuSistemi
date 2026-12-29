@@ -33,6 +33,7 @@ partial class AnaForm
         lblKisi = new DevExpress.XtraEditors.LabelControl();
         lblRol = new DevExpress.XtraEditors.LabelControl();
         btnAyarlar = new DevExpress.XtraEditors.SimpleButton();
+        btnSifre = new DevExpress.XtraEditors.SimpleButton();
         btnCikis = new DevExpress.XtraEditors.SimpleButton();
         pnlSayfa = new DevExpress.XtraEditors.PanelControl();
         ((System.ComponentModel.ISupportInitialize)menu).BeginInit();
@@ -55,6 +56,7 @@ partial class AnaForm
         pnlUst.Controls.Add(lblKisi);
         pnlUst.Controls.Add(lblRol);
         pnlUst.Controls.Add(btnAyarlar);
+        pnlUst.Controls.Add(btnSifre);
         pnlUst.Controls.Add(btnCikis);
         pnlUst.Dock = DockStyle.Top;
         pnlUst.Name = "pnlUst";
@@ -76,7 +78,7 @@ partial class AnaForm
         lblKisi.Appearance.Options.UseTextOptions = true;
         lblKisi.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
         lblKisi.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblKisi.Location = new Point(438, 12);
+        lblKisi.Location = new Point(308, 12);
         lblKisi.Name = "lblKisi";
         lblKisi.Size = new Size(300, 20);
         // 
@@ -86,18 +88,27 @@ partial class AnaForm
         lblRol.Appearance.Options.UseTextOptions = true;
         lblRol.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
         lblRol.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblRol.Location = new Point(438, 33);
+        lblRol.Location = new Point(308, 33);
         lblRol.Name = "lblRol";
         lblRol.Size = new Size(300, 20);
         // 
         // btnAyarlar
         // 
         btnAyarlar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnAyarlar.Location = new Point(752, 16);
+        btnAyarlar.Location = new Point(622, 16);
         btnAyarlar.Name = "btnAyarlar";
         btnAyarlar.Size = new Size(96, 32);
         btnAyarlar.Text = "Ayarlar";
         btnAyarlar.Click += btnAyarlar_Click;
+        // 
+        // btnSifre
+        // 
+        btnSifre.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnSifre.Location = new Point(728, 16);
+        btnSifre.Name = "btnSifre";
+        btnSifre.Size = new Size(120, 32);
+        btnSifre.Text = "Şifre değiştir";
+        btnSifre.Click += btnSifre_Click;
         // 
         // btnCikis
         // 
@@ -142,6 +153,7 @@ partial class AnaForm
     private DevExpress.XtraEditors.LabelControl lblKisi;
     private DevExpress.XtraEditors.LabelControl lblRol;
     private DevExpress.XtraEditors.SimpleButton btnAyarlar;
+    private DevExpress.XtraEditors.SimpleButton btnSifre;
     private DevExpress.XtraEditors.SimpleButton btnCikis;
     private DevExpress.XtraEditors.PanelControl pnlSayfa;
 }

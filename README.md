@@ -7,7 +7,7 @@ Nesne Tabanlı Programlama dersi dönem projesidir.
 
 ## Özellikler
 
-- **Dört rol:** yönetici, sekreter, doktor ve hasta. Herkes yalnızca kendi işine ait ekranları görür.
+- **Dört rol:** yönetici, sekreter, doktor ve hasta. Herkes yalnızca kendi işine ait ekranları görür ve kendi şifresini değiştirebilir.
 - **Randevu:** doktorun çalışma saatlerine göre 20 dakikalık boş saatler listelenir, aynı saate ikinci randevu verilmez.
 - **Ön değerlendirme:** hastanın şikâyetine göre aciliyet ve bölüm önerilir. Acil çıkarsa randevu verilmez, hasta acil servise yönlendirilir.
 - **Muayene:** doktor tanı, reçete ve not yazar, hastanın önceki muayenelerini görür.
