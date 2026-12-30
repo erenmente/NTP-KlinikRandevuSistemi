@@ -5,6 +5,8 @@ Nesne Tabanlı Programlama dersi dönem projesidir.
 
 ![Özet ekranı](docs/ekranlar/ozet.png)
 
+**Proje raporu:** [PDF](docs/rapor/Klinik_Randevu_Proje_Raporu.pdf) · [Word](docs/rapor/Klinik_Randevu_Proje_Raporu.docx)
+
 ## Özellikler
 
 - **Dört rol:** yönetici, sekreter, doktor ve hasta. Herkes yalnızca kendi işine ait ekranları görür ve kendi şifresini değiştirebilir.
